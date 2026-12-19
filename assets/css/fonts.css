@@ -1,11 +1,17 @@
 @font-face {
-  font-family: "Montserrat";
+  font-family: "DM Sans";
   font-style: normal;
-  font-weight: 500 800;
+  font-weight: 500;
   font-display: swap;
-  src: url("../fonts/montserrat-vi.woff2") format("woff2");
+  src: url("../fonts/dm.woff2") format("woff2");
 }
-
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../fonts/manrope.woff2") format("woff2");
+}
 @font-face {
   font-family: "Noto Sans";
   font-style: normal;

@@ -25,6 +25,27 @@ const IMAGE_CREDITS = [
 const $ = (selector) => document.querySelector(selector);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const topbar = $('#topbar');
+const menu = $('#menu-toggle');
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  topbar.classList.toggle('expanded', open);
+}
+
+menu.addEventListener('click', () => setMenu(!topbar.classList.contains('expanded')));
+$('#chapters').addEventListener('click', () => setMenu(false));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && topbar.classList.contains('expanded')) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+function closeOutside(event) {
+  if (!topbar.contains(event.target)) setMenu(false);
+}
+document.addEventListener('pointerdown', closeOutside);
+document.addEventListener('focusin', closeOutside);
+window.matchMedia('(max-width: 900px)').addEventListener('change', () => setMenu(false));
+
 const reached = new Set();
 const milestones = [25, 50, 75, 100];
 let priorScroll = 0;
@@ -149,6 +170,7 @@ function updateScroll() {
   const extent = document.documentElement.scrollHeight - innerHeight;
   const proportion = extent > 0 ? Math.min(1, current / extent) : 0;
   document.documentElement.style.setProperty('--progress', proportion);
+  topbar.classList.toggle('scrolled', current >= 90);
   if (current < 90 || current < priorScroll || reducedMotion.matches) {
     topbar.classList.remove('is-hidden');
   } else if (current - priorScroll >= 2) {

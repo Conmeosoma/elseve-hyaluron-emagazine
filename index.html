@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#221333">
+  <meta name="theme-color" content="#536b35">
   <title>Gốc dầu, ngọn khô | eMagazine XDSPTT</title>
   <meta name="description" content="Từ mũ bảo hiểm đến phòng điều hòa, khám phá nghịch lý gốc dầu, ngọn khô và cách chăm sóc mái tóc theo từng vùng.">
   <meta property="og:type" content="article">
@@ -20,7 +20,9 @@
   <meta name="twitter:description" content="Một eMagazine học tập về cách chăm sóc mái tóc theo từng vùng.">
   <meta name="twitter:image" content="assets/media/anh-01-og.jpg">
   <link rel="icon" href="assets/media/favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="assets/media/anh-01-640.webp 640w, assets/media/anh-01-768.webp 768w, assets/media/anh-01.webp 1200w, assets/media/anh-01-2000.webp 2000w" imagesizes="(max-width: 760px) calc(100vw - 40px), 47vw">
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="assets/media/anh-01-640.webp 640w, assets/media/anh-01-768.webp 768w, assets/media/anh-01.webp 1200w, assets/media/anh-01-2000.webp 2000w" imagesizes="(max-width: 760px) 142vw, 69vw">
+  <link rel="preload" href="assets/fonts/dm.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/main.js" defer></script>
@@ -28,13 +30,28 @@
 <body id="dau-trang">
   <a class="skip" href="#noi-dung">Đến nội dung chính</a>
   <div class="reading-progress" aria-hidden="true"></div>
+  <svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="leaf" viewBox="0 0 24 24"><path d="M4 20C6 15 14 12 16 8M6 17C1 5 15 6 20 3c1 11-4 18-14 14Z"/></symbol>
+  </svg>
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
-      <a class="wordmark" href="#dau-trang"><span class="mark" aria-hidden="true"></span> Gốc dầu, ngọn khô</a>
-      <nav aria-label="Các chương">
-        <a href="#chuong-1">01. Thói quen</a><a href="#chuong-2">02. Hoạt chất</a><a href="#chuong-3">03. Trải nghiệm</a>
+      <a class="wordmark" href="#dau-trang" aria-label="Elseve, về đầu trang"><span class="mark"><svg aria-hidden="true"><use href="#leaf"/></svg></span>Elseve</a>
+      <div class="tools">
+        <button type="button" id="share" aria-label="Chia sẻ" title="Chia sẻ">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7l4-4 4 4m-4-4v12M7 10H4v11h16V10h-3"/></svg>
+        </button>
+        <button type="button" id="menu-toggle" aria-label="Mục lục" aria-expanded="false" aria-controls="chapters">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h18"/><path d="M3 15h18"/></svg>
+        </button>
+      </div>
+      <nav id="chapters" aria-label="Các chương">
+        <a href="#mo-dau">Mở đầu</a>
+        <a href="#chuong-1">Thói quen</a>
+        <a href="#chuong-2">Hoạt chất</a>
+        <a href="#chuong-3">Trải nghiệm</a>
+        <a href="#minigame">Minigame</a>
       </nav>
-      <button type="button" class="share" id="share"><span class="share-icon" aria-hidden="true">↗</span> Chia sẻ</button>
     </div>
   </header>
 
@@ -43,35 +60,58 @@
       <section class="hero" aria-labelledby="tieu-de">
         <!-- SINH VIÊN SỬA LẠI VĂN BẢN Ở ĐÂY -->
         <div class="hero-grid">
-          <div class="hero-heading">
-            <p class="kicker"><span></span> eMagazine · L'Oréal Paris Elseve Hyaluron Pure 72H</p>
-            <h1 id="tieu-de">Nghịch lý <em>“Gốc dầu – Ngọn khô”:</em> <span>Vì sao dân văn phòng cứ mãi loay hoay chọn dầu gội?</span></h1>
-          </div>
           <figure class="hero-media">
-            <!-- SINH VIÊN: thay nhãn bên dưới bằng tệp logo chính thức khi có quyền sử dụng. -->
-            <span class="logo-slot">Vị trí logo</span>
-            <img src="assets/media/anh-01.webp" srcset="assets/media/anh-01-640.webp 640w, assets/media/anh-01-768.webp 768w, assets/media/anh-01.webp 1200w, assets/media/anh-01-2000.webp 2000w" sizes="(max-width: 760px) calc(100vw - 40px), 47vw" width="1200" height="1500" alt="Chân dung minh họa một cô gái với mái tóc dài trên phông tím lilac" loading="eager" fetchpriority="high">
-            <figcaption>Ảnh minh họa <span data-credit="01"></span></figcaption>
+            <img src="assets/media/anh-01.webp" srcset="assets/media/anh-01-640.webp 640w, assets/media/anh-01-768.webp 768w, assets/media/anh-01.webp 1200w, assets/media/anh-01-2000.webp 2000w" sizes="(max-width: 760px) 142vw, 69vw" width="1200" height="1500" alt="Chân dung minh họa một cô gái với mái tóc dài trên phông tím lilac" loading="eager" fetchpriority="high">
+            <figcaption class="sr-only">Ảnh minh họa · <span data-credit="01"></span></figcaption>
           </figure>
-          <div class="hero-lead">
-            <p class="tagline">Sạch gốc, ẩm ngọn – Nhẹ bồng đến 72 giờ</p>
-            <p>Một buổi sáng đội mũ bảo hiểm đi qua những con đường nắng gắt, rồi ngồi trong phòng điều hòa 6–8 tiếng mỗi ngày. Đến chiều, chân tóc đã xẹp và bết, trong khi phần ngọn vẫn khô, rối và dễ mắc vào lược. Nếu chọn dầu gội làm sạch sâu, bạn có thể thấy thích cảm giác thoáng lúc đầu nhưng ngại cái khô rít sau đó. Nếu đổi sang loại dưỡng nhiều, bạn lại sợ tóc nhanh nặng. Có khi nào câu hỏi cần đặt ra là mỗi vùng trên mái tóc đang cần gì? Cùng nhìn lại một ngày làm việc để tìm cách ngưng đánh đổi.</p>
-            <a class="start" href="#chuong-1"><span aria-hidden="true">↓</span> Bắt đầu đọc</a>
+          <div class="hero-heading">
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/media/dew-680.webp">
+              <img class="hero-leaf" src="assets/media/dew.webp" srcset="assets/media/dew-680.webp 680w, assets/media/dew.webp 1254w" sizes="(max-width: 760px) 100vw, 50vw" width="1254" height="1254" alt="" fetchpriority="high">
+            </picture>
+            <div class="cover-copy">
+              <p class="kicker">eMagazine · L'Oréal Paris Elseve Hyaluron Pure 72H</p>
+              <h1 id="tieu-de">Nghịch lý <span>“Gốc dầu – Ngọn khô”<span class="sr-only">:</span></span> <small>Vì sao dân văn phòng cứ mãi loay hoay chọn dầu gội?</small></h1>
+              <div class="actions">
+                <a class="pill start" href="#mo-dau">Bắt đầu đọc <span><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+                <a class="pill ghost" href="#minigame">Minigame <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              </div>
+            </div>
           </div>
+          <div class="masthead" aria-hidden="true">Elseve</div>
         </div>
       </section>
 
+      <div class="intro wrap" id="mo-dau">
+        <div>
+          <p class="tagline"><span class="swatch" aria-hidden="true"></span> Sạch gốc, ẩm ngọn<br>Nhẹ bồng đến 72 giờ</p>
+          <p class="note">Theo công bố của nhà sản xuất.</p>
+        </div>
+        <div class="prose"><p>Một buổi sáng đội mũ bảo hiểm đi qua những con đường nắng gắt, rồi ngồi trong phòng điều hòa 6–8 tiếng mỗi ngày. Đến chiều, chân tóc đã xẹp và bết, trong khi phần ngọn vẫn khô, rối và dễ mắc vào lược. Nếu chọn dầu gội làm sạch sâu, bạn có thể thấy thích cảm giác thoáng lúc đầu nhưng ngại cái khô rít sau đó. Nếu đổi sang loại dưỡng nhiều, bạn lại sợ tóc nhanh nặng. Có khi nào câu hỏi cần đặt ra là mỗi vùng trên mái tóc đang cần gì? Cùng nhìn lại một ngày làm việc để tìm cách ngưng đánh đổi.</p></div>
+        <nav class="contents" aria-label="Mục lục bài viết">
+          <a href="#chuong-1"><span>01</span> Thói quen hằng ngày <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="#chuong-2"><span>02</span> Hoạt chất chăm sóc tóc <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="#chuong-3"><span>03</span> Trải nghiệm 72 giờ <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </nav>
+        <a class="preview" href="#chuong-2" aria-label="Hyaluron Pure 72H, xem bộ đôi gội xả ở chương 2">
+          <img loading="lazy" src="assets/media/anh-06-640.webp?v=2" width="640" height="853" alt="">
+          <span>Hyaluron Pure 72H <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+      </div>
+
       <section id="chuong-1" aria-labelledby="tieu-de-1">
         <!-- SINH VIÊN SỬA LẠI VĂN BẢN Ở ĐÂY -->
-        <figure class="chapter-photo">
-          <div class="chapter-image"><img data-parallax src="assets/media/anh-02.webp?v=2" srcset="assets/media/anh-02-640.webp?v=2 640w, assets/media/anh-02.webp?v=2 1200w, assets/media/anh-02-2000.webp?v=2 2000w" sizes="100vw" width="1200" height="675" alt="Dòng xe máy dừng chờ đèn tại một giao lộ đông người ở TP.HCM" loading="lazy" decoding="async"></div>
-          <figcaption>Ảnh minh họa <span data-credit="02"></span></figcaption>
-        </figure>
-        <div class="story">
+        <div class="chapter-open">
           <div class="chapter-title reveal">
             <p class="chapter-number">Chương <strong>01</strong></p>
             <h2 id="tieu-de-1">Chiếc mũ bảo hiểm, phòng điều hòa và vòng luẩn quẩn của mái tóc</h2>
           </div>
+          <figure class="chapter-photo">
+            <div class="chapter-image"><img data-parallax src="assets/media/anh-02.webp?v=2" srcset="assets/media/anh-02-640.webp?v=2 640w, assets/media/anh-02.webp?v=2 1200w, assets/media/anh-02-2000.webp?v=2 2000w" sizes="auto, 100vw" width="1200" height="675" alt="Dòng xe máy dừng chờ đèn tại một giao lộ đông người ở TP.HCM" loading="lazy" decoding="async"></div>
+            <figcaption>Ảnh minh họa <span data-credit="02"></span></figcaption>
+          </figure>
+        </div>
+        <div class="story">
           <div class="prose reveal">
             <p>Ở bãi xe sau giờ làm, tháo mũ bảo hiểm ra là lúc bạn thấy mái tóc trên đỉnh đầu đã mất độ phồng từ bao giờ. Vài lọn bên trán dính vào nhau. Khi thử buộc tóc cho gọn, bạn lại thấy phần ngọn khô và khó vuốt. Hai cảm giác tưởng như trái ngược xuất hiện trên cùng một mái đầu, thậm chí trong cùng một khoảnh khắc.</p>
             <p>Trong khảo sát phục vụ bài tập với 50 người trả lời, việc đội mũ ngoài nắng và ngồi điều hòa nhiều giờ là hai thói quen được nhắc đến. Kết quả mô tả nhóm người tham gia và gợi ý bối cảnh cho câu chuyện về mái tóc đô thị.</p>
@@ -88,8 +128,8 @@
             </dl>
           </div>
           <div class="diptych reveal">
-            <figure><img src="assets/media/anh-03.webp?v=2" srcset="assets/media/anh-03-640.webp?v=2 640w, assets/media/anh-03.webp?v=2 1200w" sizes="(max-width: 760px) calc(100vw - 40px), min(50vw, 550px)" width="1200" height="900" alt="Người đội mũ bảo hiểm đi xe máy màu đỏ trên đường có hàng cây" loading="lazy" decoding="async"><figcaption>Ảnh minh họa · Một chặng đường nắng <span data-credit="03"></span></figcaption></figure>
-            <figure><img src="assets/media/anh-04.webp" srcset="assets/media/anh-04-640.webp 640w, assets/media/anh-04.webp 1200w" sizes="(max-width: 760px) calc(100vw - 40px), min(50vw, 550px)" width="1200" height="900" alt="Một nhân viên ngồi bên bàn làm việc, tay chạm nhẹ vào ngọn tóc" loading="lazy" decoding="async"><figcaption>Ảnh minh họa · Nhiều giờ trong văn phòng <span data-credit="04"></span></figcaption></figure>
+            <figure><img src="assets/media/anh-03.webp?v=2" srcset="assets/media/anh-03-640.webp?v=2 640w, assets/media/anh-03.webp?v=2 1200w" sizes="auto, (max-width: 760px) 90vw, min(45vw, 680px)" width="1200" height="900" alt="Người đội mũ bảo hiểm đi xe máy màu đỏ trên đường có hàng cây" loading="lazy" decoding="async"><figcaption>Ảnh minh họa · Một chặng đường nắng <span data-credit="03"></span></figcaption></figure>
+            <figure><img src="assets/media/anh-04.webp" srcset="assets/media/anh-04-640.webp 640w, assets/media/anh-04.webp 1200w" sizes="auto, (max-width: 760px) 90vw, min(45vw, 680px)" width="1200" height="900" alt="Một nhân viên ngồi bên bàn làm việc, tay chạm nhẹ vào ngọn tóc" loading="lazy" decoding="async"><figcaption>Ảnh minh họa · Nhiều giờ trong văn phòng <span data-credit="04"></span></figcaption></figure>
           </div>
           <div class="prose reveal">
             <p>Vòng luẩn quẩn thường bắt đầu từ một quyết định nhỏ trước kệ dầu gội. Tuần này ưu tiên gốc tóc nhẹ và sạch, tuần sau lại tìm một thứ làm tóc dễ chải hơn. Bạn đổi cả bộ sản phẩm dù điều khiến mình khó chịu hôm nay có thể chỉ nằm ở một vùng. Mái tóc cũng đổi cảm giác theo lịch sinh hoạt, thời tiết, thói quen tạo kiểu và cách bạn phân bổ sản phẩm trong lúc gội.</p>
@@ -107,15 +147,17 @@
 
       <section id="chuong-2" aria-labelledby="tieu-de-2">
         <!-- SINH VIÊN SỬA LẠI VĂN BẢN Ở ĐÂY -->
-        <figure class="chapter-photo">
-          <div class="chapter-image chapter-image--art"><img src="assets/media/anh-05.webp?v=2" srcset="assets/media/anh-05-640.webp?v=2 640w, assets/media/anh-05.webp?v=2 756w" sizes="(max-width: 760px) calc(100vw - 36px), 690px" width="756" height="741" alt="Hình quảng bá minh họa hai bước sử dụng dầu gội và dầu xả Elseve Hyaluron Pure 72H" loading="lazy" decoding="async"></div>
-          <figcaption>Hình ảnh giới thiệu quy trình gội và xả của thương hiệu <span data-credit="05"></span></figcaption>
-        </figure>
-        <div class="story">
+        <div class="chapter-open">
           <div class="chapter-title reveal">
             <p class="chapter-number">Chương <strong>02</strong></p>
             <h2 id="tieu-de-2">Khi hoạt chất skincare bước vào quy trình chăm sóc tóc</h2>
           </div>
+          <figure class="chapter-photo">
+            <div class="chapter-image chapter-image--art"><img src="assets/media/anh-05.webp?v=2" srcset="assets/media/anh-05-640.webp?v=2 640w, assets/media/anh-05.webp?v=2 756w" sizes="(max-width: 760px) calc(100vw - 36px), 690px" width="756" height="741" alt="Hình quảng bá minh họa hai bước sử dụng dầu gội và dầu xả Elseve Hyaluron Pure 72H" loading="lazy" decoding="async"></div>
+            <figcaption>Hình ảnh giới thiệu quy trình gội và xả của thương hiệu <span data-credit="05"></span></figcaption>
+          </figure>
+        </div>
+        <div class="story">
           <div class="feature reveal">
             <div class="prose">
               <h3>Quan sát từng vùng</h3>
@@ -166,33 +208,37 @@
 
       <section id="chuong-3" aria-labelledby="tieu-de-3">
         <!-- SINH VIÊN SỬA LẠI VĂN BẢN Ở ĐÂY -->
-        <figure class="chapter-photo">
-          <div class="chapter-image chapter-image--art chapter-image--wide"><img src="assets/media/anh-09.webp?v=2" srcset="assets/media/anh-09-640.webp?v=2 640w, assets/media/anh-09.webp?v=2 1200w, assets/media/anh-09-1520.webp?v=2 1520w" sizes="min(calc(100vw - 36px), 1200px)" width="1200" height="578" alt="Hình quảng bá gồm sơ đồ hai hoạt chất và ảnh minh họa chân tóc trước và sau do thương hiệu cung cấp" loading="lazy" decoding="async"></div>
-          <figcaption>Hình ảnh quảng bá của thương hiệu, không phải kết quả trải nghiệm cá nhân <span data-credit="09"></span></figcaption>
-        </figure>
-        <div class="story">
+        <div class="chapter-open">
           <div class="chapter-title reveal">
             <p class="chapter-number">Chương <strong>03</strong></p>
             <h2 id="tieu-de-3">Trải nghiệm đến 72 giờ: sạch phồng tự nhiên hay lời hứa suông?</h2>
           </div>
+          <figure class="chapter-photo">
+            <div class="chapter-image chapter-image--art chapter-image--wide"><img src="assets/media/anh-09.webp?v=2" srcset="assets/media/anh-09-640.webp?v=2 640w, assets/media/anh-09.webp?v=2 1200w, assets/media/anh-09-1520.webp?v=2 1520w" sizes="min(calc(100vw - 36px), 1200px)" width="1200" height="578" alt="Hình quảng bá gồm sơ đồ hai hoạt chất và ảnh minh họa chân tóc trước và sau do thương hiệu cung cấp" loading="lazy" decoding="async"></div>
+            <figcaption>Hình ảnh quảng bá của thương hiệu, không phải kết quả trải nghiệm cá nhân <span data-credit="09"></span></figcaption>
+          </figure>
+        </div>
+        <div class="story">
           <div class="prose reveal">
             <p>Sau khi gội, mình thường để ý trước tiên đến độ thoáng ở da đầu và mùi hương còn lại khi tóc khô. Trong kịch bản trải nghiệm của eMagazine, cảm nhận được mô tả là nhẹ, mùi dễ chịu và phần ngọn trượt qua lược dễ hơn. Khi quay lại với nhịp đi làm, điều mình muốn theo dõi là mái tóc còn giữ được độ phồng ở chân trong khi ngọn vẫn mềm hay không.</p>
             <p>Mốc sạch phồng <strong>lên đến 72 giờ là theo công bố của nhà sản xuất</strong>. Cảm nhận thực tế có thể thay đổi theo mái tóc, lượng sản phẩm dùng, mức độ vận động và thời gian đội mũ. Một buổi họp trong phòng điều hòa và một buổi trưa chạy ngoài đường có thể đem lại hai cảm giác rất khác nhau.</p>
             <p>Nếu ghi lại trải nghiệm của chính mình, mình sẽ chọn những thời điểm dễ lặp lại. Quan sát lúc tóc khô sau khi gội, rồi chú ý độ thoáng ở chân tóc cuối ngày. Sau đó chải nhẹ phần ngọn và ghi lại mức độ dễ chải. Những quan sát cụ thể sẽ cho mình cơ sở để mô tả cảm nhận, kể cả khi phần chân và phần ngọn thay đổi khác nhau.</p>
           </div>
-          <div class="audio-card reveal">
-            <h3>Ghi âm trải nghiệm</h3>
-            <p id="audio-status" role="status">Audio đang cập nhật</p>
-            <audio id="voice" preload="none"></audio>
-            <div class="audio-controls">
-              <button id="audio-toggle" type="button" aria-label="Phát ghi âm" disabled><span aria-hidden="true">▶</span></button>
-              <input id="audio-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Tiến trình ghi âm" disabled>
-              <span id="audio-time" aria-label="Thời gian ghi âm">0:00 / 0:00</span>
+          <div class="listening">
+            <div class="audio-card reveal">
+              <h3>Ghi âm trải nghiệm</h3>
+              <p id="audio-status" role="status">Audio đang cập nhật</p>
+              <audio id="voice" preload="none"></audio>
+              <div class="audio-controls">
+                <button id="audio-toggle" type="button" aria-label="Phát ghi âm" disabled><span aria-hidden="true">▶</span></button>
+                <input id="audio-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Tiến trình ghi âm" disabled>
+                <span id="audio-time" aria-label="Thời gian ghi âm">0:00 / 0:00</span>
+              </div>
+              <p class="transcript-label">Bản chép lời · Kịch bản học tập</p>
+              <blockquote>“Trước đây cứ 5 giờ chiều tháo mũ bảo hiểm ra là chân tóc mình bết dính lại. Gội loại sạch dầu thì ngọn tóc lại khô xơ. Từ lúc chuyển sang bộ đôi Elseve Hyaluron Pure 72H, da đầu mình thoáng và nhẹ hơn hẳn, ngọn tóc vẫn mềm mượt mà không nặng đầu hay xẹp tóc, tóc giữ được trạng thái sạch phồng sang tận ngày thứ hai, thứ ba.”</blockquote>
             </div>
-            <p class="transcript-label">Bản chép lời · Kịch bản học tập</p>
-            <blockquote>“Trước đây cứ 5 giờ chiều tháo mũ bảo hiểm ra là chân tóc mình bết dính lại. Gội loại sạch dầu thì ngọn tóc lại khô xơ. Từ lúc chuyển sang bộ đôi Elseve Hyaluron Pure 72H, da đầu mình thoáng và nhẹ hơn hẳn, ngọn tóc vẫn mềm mượt mà không nặng đầu hay xẹp tóc, tóc giữ được trạng thái sạch phồng sang tận ngày thứ hai, thứ ba.”</blockquote>
+            <figure class="medium-photo reveal"><img src="assets/media/anh-10.webp?v=2" srcset="assets/media/anh-10-640.webp?v=2 640w, assets/media/anh-10.webp?v=2 1200w" sizes="min(calc(100vw - 40px), 896px)" width="1200" height="901" alt="Chân dung một cô gái tóc đen mỉm cười ngoài trời" loading="lazy" decoding="async"><figcaption>Ảnh minh họa <span data-credit="10"></span></figcaption></figure>
           </div>
-          <figure class="medium-photo reveal"><img src="assets/media/anh-10.webp?v=2" srcset="assets/media/anh-10-640.webp?v=2 640w, assets/media/anh-10.webp?v=2 1200w" sizes="min(calc(100vw - 40px), 896px)" width="1200" height="901" alt="Chân dung một cô gái tóc đen mỉm cười ngoài trời" loading="lazy" decoding="async"><figcaption>Ảnh minh họa <span data-credit="10"></span></figcaption></figure>
           <div class="prose reveal"><p>Với mình, một kết quả đáng nhớ là khi tóc vẫn dễ chải mà mình không phải liên tục chỉnh lại phần chân. Đó cũng là cách đọc lời hứa trên nhãn sản phẩm bằng những câu hỏi gần gũi với đời sống. Mái tóc đã thay đổi ở đâu, vào lúc nào, và sự thay đổi ấy có hữu ích trong một ngày đi làm hay không?</p></div>
         </div>
       </section>
@@ -207,8 +253,8 @@
             <p><strong>Sạch gốc, ẩm ngọn – Nhẹ bồng đến 72 giờ</strong> theo công bố của nhà sản xuất.</p>
           </div>
           <figure class="quote-card reveal"><img src="assets/media/anh-11.webp" srcset="assets/media/anh-11-640.webp 640w, assets/media/anh-11.webp 1200w" sizes="min(calc(100vw - 40px), 896px)" width="1200" height="680" alt="Quote card với lời nhắn Không cần đánh đổi, vì bạn xứng đáng" loading="lazy" decoding="async"><figcaption>Quote card của eMagazine <span data-credit="11"></span></figcaption></figure>
-          <div class="quiz reveal">
-            <h3>Minigame · Bạn chăm tóc theo cách nào?</h3>
+          <div class="quiz reveal" id="minigame">
+            <h3><span>Minigame</span> Bạn chăm tóc theo cách nào?</h3>
             <p>Chọn một đáp án mỗi câu để đọc gợi ý dành cho bạn.</p>
             <fieldset data-question="1">
               <legend>1. Gốc tóc nhanh bết, ngọn lại khô. Bạn bắt đầu từ đâu?</legend>
@@ -239,8 +285,8 @@
   </main>
 
   <footer class="footer">
-    <div class="footer-inner">
-      <a class="wordmark" href="#dau-trang"><span class="mark" aria-hidden="true"></span> Gốc dầu, ngọn khô <span aria-hidden="true">↑</span></a>
+    <div class="footer-inner wrap">
+      <a class="wordmark" href="#dau-trang"><span class="mark"><svg aria-hidden="true"><use href="#leaf"/></svg></span> Gốc dầu, ngọn khô <span aria-hidden="true">↑</span></a>
       <!-- SINH VIÊN: điền tên, MSSV và lớp của nhóm. -->
       <p><strong>Thực hiện:</strong> [Họ tên – MSSV – Lớp XDSPTT]</p>
       <p>Sản phẩm truyền thông học tập phục vụ học phần XDSPTT, không phải ấn phẩm chính thức của L'Oréal Paris. Logo, hình ảnh sản phẩm thuộc quyền của chủ sở hữu, sử dụng cho mục đích học tập, phi thương mại.</p>
@@ -248,14 +294,16 @@
         <summary>Nguồn tư liệu &amp; khai báo hỗ trợ</summary>
         <ul>
           <li>Tham khảo nhịp tổ chức câu chuyện từ <a href="https://canifa-behind-the-uniform.vercel.app/" target="_blank" rel="noopener noreferrer">Behind the Uniform</a>.</li>
+          <li>Tham khảo bố cục từ <a href="https://www.behance.net/gallery/259237743/Fauline-Botanical-Skincare-Website" target="_blank" rel="noopener noreferrer">Fauline — Botanical Skincare Website</a> của Vladyslav Obukhov.</li>
           <li>Số liệu khảo sát và kịch bản ghi âm lấy từ brief học phần do sinh viên cung cấp.</li>
-          <li>Ảnh 01 và 04 tạo bằng ImageGen. Ảnh 02, 03 và 10 lấy từ Unsplash. Ảnh 05 và 09 là tư liệu L'Oréal Paris Singapore. Ảnh 06–08 do nhóm tự chụp. Nguồn được ghi dưới từng ảnh.</li>
-          <li>Kiểu chữ Montserrat và Noto Sans từ Google Fonts. Chưa sử dụng nhạc nền.</li>
+          <li>Ảnh 01, 04 và ảnh lá đọng sương tạo bằng ImageGen. Ảnh 02, 03 và 10 lấy từ Unsplash. Ảnh 05 và 09 là tư liệu L'Oréal Paris Singapore. Ảnh 06–08 do nhóm tự chụp. Ảnh xem trước ở mục lục trích từ ảnh 06.</li>
+          <li>Kiểu chữ DM Sans, Manrope và Noto Sans từ Google Fonts. Chưa sử dụng nhạc nền.</li>
           <li>ChatGPT hỗ trợ soạn bản nháp, tạo ảnh minh họa và triển khai giao diện.</li>
         </ul>
       </details>
       <p class="privacy">Quyền riêng tư · Trang không yêu cầu thông tin cá nhân. Khi cấu hình GA4, trang ghi nhận lượt đọc và thao tác tương tác để đánh giá bài tập.</p>
     </div>
+    <div class="masthead" aria-hidden="true">Elseve</div>
   </footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>

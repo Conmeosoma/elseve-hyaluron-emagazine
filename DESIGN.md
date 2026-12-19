@@ -2,15 +2,14 @@
 
 Phạm vi được xác nhận là một eMagazine học tập tiếng Việt cho người đi làm đô thị. Bài viết có bìa, ba chương, kết, minigame và CTA, dùng HTML/CSS/JS tĩnh trong một repo riêng. Ưu tiên màn hình 390 px, thao tác bàn phím, hình ảnh riêng và bàn giao Vercel.
 
-| Quyết định | Phương án đã cân nhắc | Điểm rà soát và cách xử lý |
-|---|---|---|
-| Bìa chia đôi trên desktop, nội dung xếp tuần tự trên mobile | Bìa ảnh toàn khung phủ chữ | Bố cục chia đôi dành nền ổn định cho tiêu đề dài. Mobile dùng dòng chảy tự nhiên, kiểm tra cả chữ dài và điểm vào chương. |
-| Hình ảnh minh họa tự tạo và các vị trí thay thế có nhãn | Dùng ảnh nhãn hiệu có sẵn hoặc tạo hình bao bì giả | Skeptic chỉ ra khả năng nhầm tư liệu. Khe 05/09 và 06–08 ghi rõ trạng thái. Phần 72 giờ có nguồn công bố và transcript được ghi là kịch bản. |
-| HTML/CSS/JS thuần, điều khiển chuẩn và phản hồi tại chỗ | Framework hoặc thư viện scrollytelling | Guardian ưu tiên ảnh WebP theo kích thước, lazy load và giữ tỷ lệ ảnh. Advocate yêu cầu tiêu điểm rõ, kiểm soát giảm chuyển động, trạng thái audio/CTA rõ và câu trả lời xuất hiện ngay dưới lựa chọn. |
-| GA4 theo cấu hình, chia sẻ URL sạch, browser cache 1 ngày và CDN 30 ngày | Kích hoạt ngay bằng ID mẫu hoặc cache bất biến cho tệp có tên dùng lại | ID mẫu không tải GA4. UTM chỉ nhận nguồn đã biết. README hướng dẫn đổi phiên bản URL khi thay ảnh phát hành. |
-| Kiểm chứng tại máy người dùng | Chỉ đọc mã và dự đoán mức chất lượng | Chạy thử bằng Chrome, Playwright, axe và Lighthouse trên tài nguyên hoàn chỉnh. |
+## Giao diện hiện tại
 
-**Kết luận vòng rà soát:** APPROVED. Skeptic, Constraint Guardian và User Advocate hoàn tất rà soát theo thứ tự. Arbiter duyệt sau khi các điểm trên được xử lý trong thiết kế.
+Bố cục tham khảo [Fauline — Botanical Skincare Website](https://www.behance.net/gallery/259237743/Fauline-Botanical-Skincare-Website) của Vladyslav Obukhov. Bản Elseve dùng nền trắng ngà, xanh ô liu, ảnh bo góc và thanh điều hướng trong mờ. Trên máy tính, chữ Elseve trải ngang hai khung ảnh. Từ 760 px trở xuống, chân dung và tiêu đề xếp dọc. Menu thu gọn ở độ rộng tối đa 900 px.
+
+- DM Sans dùng cho chữ Elseve. Manrope dùng cho tiêu đề tiếng Việt và Noto Sans cho nội dung. Các phông chữ được lưu cục bộ.
+- Ảnh lá đọng sương do ImageGen tạo riêng cho phần bìa và nền các khối khảo sát. Ảnh sản phẩm ở mục lục dùng lại ảnh 06.
+- Các chương giữ thứ tự đọc và các chức năng của bản eMagazine đầu tiên. Hiệu ứng cuộn tôn trọng tùy chọn giảm chuyển động. Thanh cân bằng, trình phát và minigame hỗ trợ bàn phím.
+- GA4, ghi âm và các liên kết cuối bài được bật theo cấu hình trong `assets/js/main.js`.
 
 ## Ảnh minh họa
 
@@ -34,4 +33,4 @@ ImageGen tích hợp tạo năm ảnh cho bản dựng ban đầu. Ảnh 01 và 
 | 10 | [Unsplash](https://images.unsplash.com/photo-1610290314162-c9659b7de9fa), chân dung minh họa. |
 | 11 | Quote card dựng cho eMagazine. |
 
-Các lời ghi nguồn xuất hiện dưới từng ảnh. Vị trí 04 dùng ảnh từ bản dựng ban đầu vì các lựa chọn trong hồ sơ là ảnh Unsplash+.
+Nguồn ảnh bìa được ghi ở cuối trang. Các ảnh trong bài có chú thích riêng. Vị trí 04 dùng ảnh từ bản dựng ban đầu vì các lựa chọn trong hồ sơ là ảnh Unsplash+.
