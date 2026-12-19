@@ -68,8 +68,11 @@ h1 span { display: block; font-size: .62em; line-height: 1.28; font-weight: 600;
 .chapter-image { height: clamp(360px, 86svh, 900px); position: relative; overflow: hidden; background: #37204c; }
 .chapter-image img { height: 100%; object-fit: cover; transform: translateY(var(--shift, 0px)) scale(1.09); }
 .chapter-photo figcaption { color: #f3e6fb; padding: .65rem max(1.25rem, calc((100vw - 1110px) / 2)); }
-.chapter-image .image-label { position: absolute; inset: auto 1.15rem 1.15rem; color: white; background: #211234e8; padding: .75rem 1rem; border: 1px solid #c3a3d8; width: fit-content; max-width: calc(100% - 2.3rem); font-weight: 700; }
+.chapter-image--art { display: grid; place-items: center; height: auto; padding: clamp(1.125rem, 4vw, 3.5rem); background: radial-gradient(ellipse at top, #62417e, var(--violet-900) 74%); }
+.chapter-image--art img { width: min(100%, 690px); height: auto; object-fit: contain; transform: none; }
+.chapter-image--wide img { width: min(100%, 1200px); }
 figcaption { color: var(--muted); font-size: .82rem; line-height: 1.4; }
+figcaption a { text-underline-offset: .18em; }
 figure:not(.chapter-photo, .hero-media) figcaption { padding: .58rem 0; }
 [data-credit]:not(:empty)::before { content: " · "; }
 .story { width: min(100% - 2.5rem, 70rem); margin-inline: auto; padding: clamp(3rem, 7vw, 6rem) 0; }
@@ -88,7 +91,9 @@ h3 { font-size: clamp(1.25rem, 3vw, 1.75rem); letter-spacing: -.028em; }
 .stats dt { color: var(--violet-700); font: 800 clamp(2rem, 4.5vw, 3.5rem)/1 var(--display); letter-spacing: -.055em; }
 .stats dd { color: var(--ink); font-size: .9rem; margin-top: .5rem; }
 .diptych, .feature { display: grid; gap: 1.2rem; }
-.diptych img, .slot img { aspect-ratio: 4 / 3; object-fit: cover; }
+.diptych img { aspect-ratio: 4 / 3; object-fit: cover; }
+.product-photo { width: min(100%, 26rem); margin-inline: auto; }
+.product-photo img { max-height: 40rem; object-fit: contain; }
 .feature { align-items: center; }
 .feature .prose { margin: 0; }
 .medium-photo, .quote-card { max-width: 56rem; margin-inline: auto; }
@@ -156,7 +161,7 @@ input[type=range]:disabled { cursor: default; }
   .stats { grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); }
   .feature { grid-template-columns: minmax(0, 1fr) minmax(0, .83fr); gap: clamp(1.7rem, 4vw, 4.4rem); }
   .feature.reverse { grid-template-columns: minmax(0, .83fr) minmax(0, 1fr); }
-  .feature.reverse .slot { grid-column: 1; grid-row: 1; }
+  .feature.reverse .product-photo { grid-column: 1; grid-row: 1; }
   .feature.reverse .prose { grid-column: 2; grid-row: 1; }
   .diptych { grid-template-columns: 1fr 1fr; }
   .quiz fieldset { margin-top: 2.1rem; }

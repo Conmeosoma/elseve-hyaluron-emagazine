@@ -16,13 +16,13 @@ Mở `http://127.0.0.1:4178/`. Có thể dùng `npx serve .` nếu máy có Node
 |---|---|
 | Văn bản và thông tin nhóm | `index.html`. Tìm comment `SINH VIÊN SỬA LẠI VĂN BẢN Ở ĐÂY` và sửa từng chương. Điền họ tên, MSSV, lớp trong footer. |
 | Logo chính thức | Thay nhãn `Vị trí logo` trong bìa bằng ảnh được phép sử dụng. Lưu tệp trong `assets/media/` và đặt `width`, `height`, `alt`. |
-| Tư liệu và ảnh tự chụp | Thay các khe **05** (mở chương 2), **06** (bộ đôi chai), **07** (cận nhãn), **08** (kết cấu gel), **09** (ảnh quảng bá). Cập nhật alt, chú thích và mảng `IMAGE_CREDITS` trong `assets/js/main.js`. Với ảnh 09 chính thức, giữ dòng chú thích bắt buộc và gỡ nhãn giữ chỗ. |
+| Tư liệu và ảnh tự chụp | Bộ ảnh 05–09 đã được lấy từ tab «ảnh» của hồ sơ. Khe 06–08 là ảnh nhóm tự chụp, khe 05 và 09 là tư liệu thương hiệu. Khi đổi ảnh, cập nhật alt, chú thích và mảng `IMAGE_CREDITS` trong `assets/js/main.js`. |
 | Bản ghi âm | Lưu bản thu 30–45 giây tại `assets/audio/voice-note.mp3`. Đặt `VOICE_URL = 'assets/audio/voice-note.mp3'` trong `assets/js/main.js`. Bản chép lời đã có sẵn dưới player. |
 | Analytics | Thay `GA_ID` bằng Measurement ID của nhóm. ID mẫu giữ GA tắt. Trang chỉ phân loại các giá trị `utm_source` Facebook và TikTok, không chuyển chuỗi truy vấn gốc vào `page_location`. |
 | Form góp ý và sản phẩm | Điền các URL HTTPS vào `FEEDBACK_FORM_URL` và `PRODUCT_URL`. Chọn trang chính thức đúng dòng sản phẩm. |
 | Chia sẻ | Điền URL công khai vào `SHARE_URL` và thêm `og:url`. Thay `og:image` và `twitter:image` bằng URL HTTPS tuyệt đối của `assets/media/anh-01-og.jpg` (1200×630). |
 
-Ảnh WebP hiện có đều dưới 300 KB mỗi tệp. Với ảnh 01, 02, 05, 09, cập nhật các kích thước đã liệt kê trong `srcset`. Ảnh bìa có thêm bản 768 px và danh sách preload trong `<head>` cần khớp với `srcset`. Tệp chính không có hậu tố là bản 1200 px. Giữ tỷ lệ hoặc sửa thuộc tính kích thước tương ứng. Nếu thay ảnh đã xuất bản, thêm phiên bản vào tên tệp và cập nhật các tham chiếu HTML để tránh bản cũ trong cache.
+Ảnh WebP hiện có đều dưới 300 KB mỗi tệp. Khi thay ảnh, cập nhật đủ các kích thước đã liệt kê trong `srcset` và giữ danh sách preload của bìa khớp với `srcset`. Giữ tỷ lệ hoặc sửa thuộc tính kích thước tương ứng. Sau khi phát hành, đổi phiên bản URL ở `src` và `srcset` để tránh đọc lại tệp cũ trong cache.
 
 ## Đưa lên Vercel
 
@@ -42,5 +42,6 @@ Kiểm tra cấu hình dùng ghi âm, link đích và GA4 giả lập để xác
 ## Nguồn lực
 
 - [Quyết định thiết kế và câu lệnh tạo ảnh](DESIGN.md).
+- [Danh sách ảnh do nhóm cung cấp](https://docs.google.com/document/d/14WpOIkZpITT7xouenCNFfN2g9hrkC0ouxgjsOtbANrQ/edit?tab=t.x8efjqkqbpxf) và [bảng nguồn ảnh đang sử dụng](DESIGN.md#nguồn-ảnh-đang-sử-dụng).
 - Montserrat và Noto Sans được lấy từ Google Fonts, lưu cục bộ kèm giấy phép OFL trong `assets/fonts/`.
 - Bản chép lời và số liệu khảo sát theo brief học tập. Khi thay bằng trải nghiệm hoặc nguồn ảnh thật, cập nhật phần khai báo ở cuối trang.

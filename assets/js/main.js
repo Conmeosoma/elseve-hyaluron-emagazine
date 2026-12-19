@@ -7,11 +7,19 @@ const PRODUCT_URL = '';
 const SHARE_URL = '';
 // Khi có bản thu, đặt tệp vào assets/audio và điền 'assets/audio/voice-note.mp3' tại đây.
 const VOICE_URL = '';
+const BRAND_SOURCE = 'https://www.loreal-paris.com.sg/elseve/hyaluron/pure-72h-purifying-shampoo-620ml';
 const IMAGE_CREDITS = [
-  'Ảnh tạo bằng ImageGen', 'Ảnh tạo bằng ImageGen', 'Ảnh tạo bằng ImageGen',
-  'Ảnh tạo bằng ImageGen', 'Ảnh giữ chỗ do nhóm dựng', 'Ảnh giữ chỗ do nhóm dựng',
-  'Ảnh giữ chỗ do nhóm dựng', 'Ảnh giữ chỗ do nhóm dựng', 'Ảnh giữ chỗ do nhóm dựng',
-  'Ảnh tạo bằng ImageGen', 'Thiết kế eMagazine học tập'
+  { name: 'Ảnh tạo bằng ImageGen' },
+  { name: 'Cuvii / Unsplash', url: 'https://unsplash.com/photos/motorcycles-waiting-at-a-busy-city-intersection-QgpeNMlFfq8' },
+  { name: 'Unsplash', url: 'https://images.unsplash.com/photo-1744625345646-12e303baf862' },
+  { name: 'Ảnh tạo bằng ImageGen' },
+  { name: "L'Oréal Paris Singapore", url: BRAND_SOURCE },
+  { name: 'Ảnh tự chụp của nhóm' },
+  { name: 'Ảnh tự chụp của nhóm' },
+  { name: 'Ảnh tự chụp của nhóm' },
+  { name: "L'Oréal Paris Singapore", url: BRAND_SOURCE },
+  { name: 'Unsplash', url: 'https://images.unsplash.com/photo-1610290314162-c9659b7de9fa' },
+  { name: 'Thiết kế eMagazine học tập' }
 ];
 
 const $ = (selector) => document.querySelector(selector);
@@ -63,7 +71,18 @@ function initAnalytics() {
 }
 
 document.querySelectorAll('[data-credit]').forEach((node) => {
-  node.textContent = IMAGE_CREDITS[Number(node.dataset.credit) - 1] || '';
+  const credit = IMAGE_CREDITS[Number(node.dataset.credit) - 1];
+  if (!credit) return;
+  if (!credit.url) {
+    node.textContent = credit.name;
+    return;
+  }
+  const link = document.createElement('a');
+  link.href = credit.url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = credit.name;
+  node.replaceChildren(link);
 });
 
 function initLink(id, value, event) {
